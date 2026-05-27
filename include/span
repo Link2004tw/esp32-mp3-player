@@ -1,0 +1,24 @@
+#pragma once
+#include <cstddef>
+
+namespace std {
+
+static const std::size_t dynamic_extent = static_cast<std::size_t>(-1);
+
+template <typename T, std::size_t Extent = dynamic_extent>
+class span {
+public:
+    span() : ptr_(nullptr), size_(0) {}
+    span(T* ptr, std::size_t count) : ptr_(ptr), size_(count) {}
+
+    T* data() const { return ptr_; }
+    std::size_t size() const { return size_; }
+    bool empty() const { return size_ == 0; }
+    T& operator[](std::size_t i) const { return ptr_[i]; }
+
+private:
+    T* ptr_;
+    std::size_t size_;
+};
+
+}  // namespace std
